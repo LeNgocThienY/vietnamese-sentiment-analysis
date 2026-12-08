@@ -33,3 +33,12 @@ def test_by_category_has_overall_row():
 
 def test_by_sentence_shape():
     assert len(by_sentence(_runs())) == 2
+
+
+def test_summarize_lists_experiments_after_the_standard_models():
+    runs = pd.DataFrame([
+        {"model": m, "seed": 1, "test_acc": 0.9, "test_macro_f1": 0.8, "test_f1_negative": 0.9,
+         "test_f1_neutral": 0.5, "test_f1_positive": 0.9, "hard_acc": 0.7}
+        for m in ["phobert-cw", "phobert", "tfidf"]
+    ])
+    assert list(summarize(runs)["Model"]) == ["tfidf", "phobert", "phobert-cw"]

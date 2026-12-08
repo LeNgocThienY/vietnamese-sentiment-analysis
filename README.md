@@ -76,6 +76,7 @@ src/
   models.py          SentimentRNN
   rnn_data.py        vocabulary, encoding and batching for the RNNs
   train_rnn.py       RNN training and evaluation
+  augment.py         unaccented-text augmentation
   train_bert.py      transformer fine-tuning
   metrics.py         metrics and result files
   predict.py         inference for a trained model
@@ -102,6 +103,7 @@ pip install -r requirements.txt
 | LSTM, GRU, BiLSTM | `python src/train_rnn.py --cell lstm [--bidirectional] [--seed 42]` |
 | PhoBERT | `python src/train_bert.py --model phobert [--seed 42] [--save]` |
 | XLM-R | `python src/train_bert.py --model xlmr [--seed 42]` |
+| PhoBERT experiments (class weights, unaccented augmentation) | `python src/train_bert.py --model phobert [--class-weight] [--unaccented 0.3]`; whole set in `notebooks/kaggle_experiments.ipynb` |
 | Results table | `python src/compare.py` |
 | Hard-set report | `python src/analyze_errors.py` |
 | Predict a sentence | `python src/predict.py --model phobert "giảng viên dạy không hề khó hiểu"` |

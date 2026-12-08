@@ -5,7 +5,7 @@ import pandas as pd
 
 from config import LABELS, OUT
 
-ORDER = ["tfidf", "lstm", "gru", "bilstm", "bigru", "phobert", "xlmr"]
+ORDER = ["tfidf", "lstm", "gru", "bilstm", "bigru", "phobert", "xlmr"]  # experiments follow
 COLUMNS = {
     "test_acc": "Accuracy",
     "test_macro_f1": "Macro-F1",
@@ -23,7 +23,8 @@ def _format(values: pd.Series) -> str:
 def summarize(runs: pd.DataFrame) -> pd.DataFrame:
     """One row per model: mean ± std over seeds (single runs show the value only)."""
     rows = []
-    for name in [m for m in ORDER if m in set(runs["model"])]:
+    models = set(runs["model"])
+    for name in [m for m in ORDER if m in models] + sorted(models - set(ORDER)):
         group = runs[runs["model"] == name]
         row = {"Model": name, **{label: _format(group[col]) for col, label in COLUMNS.items()}}
         row["Seeds"] = len(group)

@@ -76,6 +76,7 @@ src/
   models.py          SentimentRNN
   rnn_data.py        từ điển, mã hóa và tạo batch cho RNN
   train_rnn.py       huấn luyện và đánh giá RNN
+  augment.py         tăng cường dữ liệu không dấu
   train_bert.py      fine-tune Transformer
   metrics.py         chỉ số và file kết quả
   predict.py         dự đoán với mô hình đã train
@@ -102,6 +103,7 @@ pip install -r requirements.txt
 | LSTM, GRU, BiLSTM | `python src/train_rnn.py --cell lstm [--bidirectional] [--seed 42]` |
 | PhoBERT | `python src/train_bert.py --model phobert [--seed 42] [--save]` |
 | XLM-R | `python src/train_bert.py --model xlmr [--seed 42]` |
+| Thí nghiệm cải thiện PhoBERT (trọng số lớp, tăng cường dữ liệu không dấu) | `python src/train_bert.py --model phobert [--class-weight] [--unaccented 0.3]`; cả bộ trong `notebooks/kaggle_experiments.ipynb` |
 | Bảng kết quả | `python src/compare.py` |
 | Báo cáo bộ câu khó | `python src/analyze_errors.py` |
 | Dự đoán một câu | `python src/predict.py --model phobert "giảng viên dạy không hề khó hiểu"` |

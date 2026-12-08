@@ -4,18 +4,21 @@ Reads ``outputs/hard_{model}_s{seed}.csv`` and writes ``outputs/hard_set_by_cate
 (accuracy per category, averaged over seeds) and ``outputs/hard_set_sentences.csv``
 (share of runs that classify each sentence correctly).
 """
+import re
+
 import pandas as pd
 
+from compare import ORDER
 from config import OUT
-from predict import MODELS
 
 
 def load_runs() -> pd.DataFrame:
     frames = []
-    for model in MODELS:
-        for path in sorted(OUT.glob(f"hard_{model}_s*.csv")):
+    for path in sorted(OUT.glob("hard_*_s*.csv")):
+        match = re.fullmatch(r"hard_(.+)_s\d+\.csv", path.name)
+        if match:
             frame = pd.read_csv(path)
-            frame["model"] = model
+            frame["model"] = match.group(1)
             frame["correct"] = frame["pred"] == frame["label"]
             frames.append(frame)
     return pd.concat(frames, ignore_index=True)
@@ -25,8 +28,8 @@ def by_category(runs: pd.DataFrame) -> pd.DataFrame:
     """Accuracy per category and model (mean over seeds), with an overall row."""
     table = runs.groupby(["category", "model"])["correct"].mean().unstack("model")
     table.loc["all"] = runs.groupby("model")["correct"].mean()
-    order = [model for model in MODELS if model in table.columns]
-    return table[order].round(2)
+    known = [model for model in ORDER if model in table.columns]
+    return table[known + sorted(set(table.columns) - set(ORDER))].round(2)
 
 
 def by_sentence(runs: pd.DataFrame) -> pd.DataFrame:
