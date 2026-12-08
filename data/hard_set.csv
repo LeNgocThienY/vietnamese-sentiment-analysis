@@ -1,0 +1,61 @@
+text,label,category
+"bài giảng không hề nhàm chán , em học rất vui",2,negation
+phòng học không sạch sẽ và máy chiếu không rõ,0,negation
+cô giảng bài không khó hiểu chút nào,2,negation
+chương trình học chẳng có gì hấp dẫn,0,negation
+em không thấy thầy dạy dở,2,negation
+thư viện không đủ chỗ ngồi cho sinh viên,0,negation
+không có gì để phàn nàn về cách dạy của cô,2,negation
+giảng viên chưa bao giờ trả lời câu hỏi của sinh viên,0,negation
+wifi của trường không ổn định,0,negation
+em không nghĩ môn này lại bổ ích đến vậy,2,negation
+thầy không điểm danh và không kiểm tra bài cũ,1,negation
+căng tin không bán đồ ăn vào buổi chiều,1,negation
+lúc đầu em thấy môn này khó nhưng càng học càng thấy hay,2,contrast
+cơ sở vật chất khá tốt nhưng giảng viên dạy rất chán,0,contrast
+giáo trình cũ kỹ nhưng thầy giảng rất cuốn hút,2,contrast
+phòng học rộng rãi nhưng máy lạnh hỏng suốt học kỳ,0,contrast
+đề thi hơi khó nhưng công bằng và đúng trọng tâm,2,contrast
+cô nhiệt tình nhưng giảng quá nhanh nên em không theo kịp,0,contrast
+môn học nặng lý thuyết nhưng thầy cho nhiều ví dụ thực tế nên dễ hiểu,2,contrast
+slide đẹp nhưng nội dung sơ sài,0,contrast
+bài giảng ổn nhưng không có gì nổi bật,1,contrast
+lịch học dày đặc nhưng em học được rất nhiều,2,contrast
+thầy hiền nhưng chấm điểm quá khắt khe,0,contrast
+học phí cao nhưng chất lượng đào tạo xứng đáng,2,contrast
+"thầy dạy hay quá , nghe xong chẳng hiểu gì luôn",0,sarcasm
+"tuyệt vời , máy chiếu hỏng cả tháng mà chưa ai sửa",0,sarcasm
+cảm ơn cô đã cho bài tập vào đúng đêm trước kỳ thi,0,sarcasm
+"wifi của trường nhanh thật , tải một trang web mất mười phút",0,sarcasm
+"môn này hay ghê , đọc slide suốt hai tiếng",0,sarcasm
+"giảng viên rất sáng tạo , năm nào cũng dùng lại đúng một đề thi cũ",0,sarcasm
+"phòng học nóng như lò nướng , thật là dễ chịu",0,sarcasm
+"đúng là thầy giáo mẫu mực , luôn đến muộn ba mươi phút",0,sarcasm
+"chương trình học cập nhật ghê , vẫn dạy công nghệ của mười năm trước",0,sarcasm
+"căng tin giá rẻ lắm , một ly nước mà năm chục nghìn",0,sarcasm
+"ôi hay thật , học xong ra trường chẳng làm được gì",0,sarcasm
+"cô giảng dễ hiểu thật sự , cả lớp ngủ gật hết",0,sarcasm
+thay day rat hay va nhiet tinh,2,informal
+"mon nay chan qua , hoc xong chang nho gi",0,informal
+"cô dạy ok lắm , dễ hiểu , ko bị áp lực",2,informal
+"wifi trường ko ổn định , vào mạng chậm lắm",0,informal
+thầy giảng hay quá trời luôn á,2,informal
+"phòng học nóng quá trời , ko có máy lạnh",0,informal
+mn ơi môn này dễ qua môn lắm,2,informal
+"slide k rõ , chữ nhỏ xíu nhìn k thấy",0,informal
+"gv nhiệt tình , bài tập vừa sức , đc điểm cao",2,informal
+hok có j để chê cả,2,informal
+"lop hoc dong qua , khong co cho ngoi",0,informal
+"chương trình học bth , ko có gì đặc sắc",1,informal
+thầy giảng bài rất dễ hiểu và nhiệt tình,2,plain
+"cơ sở vật chất xuống cấp , cần được sửa chữa",0,plain
+lớp học bắt đầu lúc bảy giờ sáng,1,plain
+em rất hài lòng với chương trình đào tạo,2,plain
+giáo trình lạc hậu và khó hiểu,0,plain
+môn học này có bốn tín chỉ,1,plain
+cô luôn quan tâm và giúp đỡ sinh viên,2,plain
+phòng thí nghiệm thiếu thiết bị,0,plain
+thư viện mở cửa từ tám giờ đến năm giờ chiều,1,plain
+thầy chấm điểm công bằng và minh bạch,2,plain
+giảng viên thường xuyên nghỉ dạy không báo trước,0,plain
+kỳ thi cuối kỳ diễn ra vào tuần thứ mười sáu,1,plain
