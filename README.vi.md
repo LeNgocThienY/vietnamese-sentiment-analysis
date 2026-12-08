@@ -108,6 +108,9 @@ data/hard_set.csv    các câu đánh giá tự viết
 notebooks/           notebook Kaggle: huấn luyện đầy đủ, thí nghiệm PhoBERT
 results/             số liệu của mọi lần chạy đã báo cáo
 tests/               unit test
+.github/             CI và biểu đồ cho README
+pyproject.toml       cấu hình pytest và ruff
+requirements.txt     thư viện (requirements-dev.txt: test và lint)
 ```
 
 ## Cách chạy
@@ -132,7 +135,7 @@ pip install -r requirements.txt
 | Toàn bộ quy trình trên GPU Kaggle | `notebooks/kaggle_train.ipynb` |
 | Toàn bộ thí nghiệm PhoBERT trên GPU Kaggle | `notebooks/kaggle_experiments.ipynb` |
 | Vẽ lại biểu đồ | `pip install matplotlib`, sau đó `python scripts/make_figures.py` |
-| Test và lint | `pip install -r requirements-dev.txt`, sau đó `pytest` và `ruff check src tests` |
+| Test và lint | `pip install -r requirements-dev.txt`, sau đó `pytest` và `ruff check src tests scripts` |
 
 Bản Hugging Face của UIT-VSFC dùng script tải dữ liệu mà các phiên bản `datasets` mới từ chối chạy, nên `src/data.py` chuyển sang bản parquet. Phương án cuối: đặt `train.csv`, `validation.csv`, `test.csv` (cột `sentence,sentiment`) vào `data/`. Tác giả bộ dữ liệu không nêu giấy phép nên dữ liệu được tải khi chạy và không được phân phối lại trong repo này.
 

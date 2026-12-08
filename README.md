@@ -108,6 +108,9 @@ data/hard_set.csv    hand-written evaluation sentences
 notebooks/           Kaggle notebooks: full training, PhoBERT experiments
 results/             metrics of every reported run
 tests/               unit tests
+.github/             CI workflow and README figures
+pyproject.toml       pytest and ruff settings
+requirements.txt     dependencies (requirements-dev.txt: tests and lint)
 ```
 
 ## How to run
@@ -132,7 +135,7 @@ pip install -r requirements.txt
 | Full pipeline on a Kaggle GPU | `notebooks/kaggle_train.ipynb` |
 | All PhoBERT experiments on a Kaggle GPU | `notebooks/kaggle_experiments.ipynb` |
 | Redraw the figures | `pip install matplotlib`, then `python scripts/make_figures.py` |
-| Tests and lint | `pip install -r requirements-dev.txt`, then `pytest` and `ruff check src tests` |
+| Tests and lint | `pip install -r requirements-dev.txt`, then `pytest` and `ruff check src tests scripts` |
 
 The Hugging Face copy of UIT-VSFC ships a loading script, which recent versions of `datasets` refuse to run, so `src/data.py` falls back to the parquet conversion. As a last resort, place `train.csv`, `validation.csv` and `test.csv` (columns `sentence,sentiment`) in `data/`. The dataset licence is not stated by its authors, so the data is downloaded at run time and not redistributed here.
 
