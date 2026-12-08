@@ -1,0 +1,13 @@
+{
+  "model": "lstm",
+  "seed": 22,
+  "test_acc": 0.9008212255211624,
+  "test_macro_f1": 0.7365255710928498,
+  "test_f1_negative": 0.9187132480110688,
+  "test_f1_neutral": 0.36363636363636365,
+  "test_f1_positive": 0.9272271016311167,
+  "hard_acc": 0.5833333333333334,
+  "train_seconds": 29.7,
+  "test_loss": 0.3226971655462787,
+  "num_classes": 3
+}

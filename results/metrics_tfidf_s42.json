@@ -1,0 +1,11 @@
+{
+  "model": "tfidf",
+  "seed": 42,
+  "test_acc": 0.8973468098547063,
+  "test_macro_f1": 0.7110912994794881,
+  "test_f1_negative": 0.9158499493071984,
+  "test_f1_neutral": 0.2962962962962963,
+  "test_f1_positive": 0.9211276528349699,
+  "hard_acc": 0.6,
+  "train_seconds": 4.1
+}

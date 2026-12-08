@@ -1,0 +1,13 @@
+{
+  "model": "bilstm",
+  "seed": 42,
+  "test_acc": 0.9036639292482628,
+  "test_macro_f1": 0.7641449364551857,
+  "test_f1_negative": 0.9195637355146558,
+  "test_f1_neutral": 0.44363636363636366,
+  "test_f1_positive": 0.9292347102145373,
+  "hard_acc": 0.6166666666666667,
+  "train_seconds": 40.0,
+  "test_loss": 0.33011096158663233,
+  "num_classes": 3
+}

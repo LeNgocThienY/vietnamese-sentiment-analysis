@@ -1,0 +1,13 @@
+{
+  "model": "gru",
+  "seed": 42,
+  "test_acc": 0.9046114971572963,
+  "test_macro_f1": 0.748139903914305,
+  "test_f1_negative": 0.9232365145228216,
+  "test_f1_neutral": 0.39357429718875503,
+  "test_f1_positive": 0.9276089000313381,
+  "hard_acc": 0.6166666666666667,
+  "train_seconds": 31.1,
+  "test_loss": 0.31520147494552864,
+  "num_classes": 3
+}

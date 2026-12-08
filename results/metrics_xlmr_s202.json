@@ -1,0 +1,11 @@
+{
+  "model": "xlmr",
+  "seed": 202,
+  "test_acc": 0.934301958307012,
+  "test_macro_f1": 0.8251311815322344,
+  "test_f1_negative": 0.9514155889549109,
+  "test_f1_neutral": 0.5734767025089605,
+  "test_f1_positive": 0.9505012531328321,
+  "hard_acc": 0.7166666666666667,
+  "train_seconds": 587.0
+}
