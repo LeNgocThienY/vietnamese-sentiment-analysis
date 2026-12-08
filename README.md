@@ -6,14 +6,14 @@
 
 English | [Tiếng Việt](README.vi.md)
 
-Three-class sentiment classification (negative, neutral, positive) of Vietnamese students' feedback on the [UIT-VSFC](https://huggingface.co/datasets/uitnlp/vietnamese_students_feedback) dataset. The project is an evaluation: a TF-IDF baseline, three recurrent networks and two fine-tuned transformers are compared under the same protocol, on the official test set and on a hand-written set of difficult sentences, and the weak spots found are then tested with targeted fixes.
+This project classifies Vietnamese students' feedback as negative, neutral or positive, using the [UIT-VSFC](https://huggingface.co/datasets/uitnlp/vietnamese_students_feedback) dataset. It compares a TF-IDF baseline, three recurrent networks and two fine-tuned transformers on the official test set and on a hand-written set of difficult sentences, then tests fixes for the weak spots it finds.
 
 ## Key findings
 
-- **PhoBERT is the best model: 0.838 macro-F1 and 94.0 % accuracy**, against 0.711 and 89.7 % for TF-IDF. Accuracy alone understates the gap.
-- **The difference comes from the rare neutral class** (4-5 % of the data): F1 0.60 for PhoBERT against 0.30 for TF-IDF.
-- **Transformers win on negation and contrast, and nothing solves sarcasm.** On informal text without diacritics they fall below TF-IDF.
-- **Adding unaccented copies of the training data fixes the informal weakness** (accuracy 0.58 to 0.83) but costs 1.5 points of macro-F1 on the official test set. Class weights do not help.
+- **Best model:** PhoBERT reaches 0.838 macro-F1 (94.0 % accuracy). TF-IDF reaches 0.711 (89.7 %).
+- **Rare class:** The gap comes from the neutral class, which is 4-5 % of the data. PhoBERT scores 0.60 F1 on it and TF-IDF 0.30.
+- **Weak spots:** Transformers handle negation and contrast well but fail on sarcasm. On informal text without diacritics they score below TF-IDF.
+- **Fix:** Adding unaccented copies of the training data raises informal accuracy from 0.58 to 0.83 and costs 1.5 points of macro-F1. Class weights do not help.
 
 ![Macro-F1 and neutral-class F1 of each model](.github/assets/results.png)
 
@@ -32,14 +32,16 @@ Three-class sentiment classification (negative, neutral, positive) of Vietnamese
 
 | Item | Detail |
 |---|---|
-| Task | Classify one feedback sentence as negative, neutral or positive |
-| Data | UIT-VSFC: 11,426 train, 1,583 validation, 3,166 test sentences (neutral is 4-5 %) |
-| Cleaning | Duplicate train sentences, and train sentences that also appear in validation or test, are removed |
-| Main metric | Macro-F1, because accuracy hides the rare neutral class |
-| Models | TF-IDF + Logistic Regression; LSTM, GRU, BiLSTM (2 layers); `vinai/phobert-base` and `xlm-roberta-base` fine-tuned for 4 epochs |
-| Seeds | 42, 22, 202; mean ± standard deviation (TF-IDF is deterministic, one run) |
-| Hard set | `data/hard_set.csv`: 60 hand-written sentences, 12 each of negation, contrast, sarcasm, informal spelling and plain |
-| Text handling | NFC, lowercase, common abbreviations expanded (`ko`, `đc`, `gv`); stopwords kept so negators reach the model; PhoBERT input segmented with `pyvi` |
+| Task | Classify a feedback sentence as negative, neutral or positive. |
+| Data | UIT-VSFC with 11,426 train, 1,583 validation and 3,166 test sentences. Neutral is 4-5 % of the data. |
+| Cleaning | Duplicate train sentences, and train sentences that also appear in validation or test, are removed. |
+| Metric | Macro-F1, because accuracy hides the rare neutral class. |
+| Models | TF-IDF with Logistic Regression, three recurrent networks (LSTM, GRU, BiLSTM), PhoBERT (`vinai/phobert-base`) and XLM-R (`xlm-roberta-base`). |
+| Seeds | Neural models run with seeds 42, 22 and 202 and are reported as mean ± standard deviation. TF-IDF is deterministic. |
+| Hard set | 60 hand-written sentences in `data/hard_set.csv`, 12 each on negation, contrast, sarcasm, informal spelling and plain text. |
+| Text handling | Text is normalised and common abbreviations are expanded. Stopwords are kept so negators reach the model. PhoBERT input is segmented with `pyvi`. |
+
+Transformers are fine-tuned for 4 epochs (batch size 16, learning rate 2e-5). Recurrent networks have 2 layers and train with Adam (learning rate 1e-3) and early stopping.
 
 ## Results
 
@@ -50,12 +52,12 @@ Three-class sentiment classification (negative, neutral, positive) of Vietnamese
 | GRU | 0.902 | 0.740 ± 0.008 | 0.920 | 0.374 | 0.926 | 0.578 |
 | BiLSTM | 0.903 | 0.756 ± 0.014 | 0.920 | 0.419 | 0.928 | 0.628 |
 | XLM-R | 0.933 | 0.823 ± 0.006 | 0.951 | 0.567 | 0.950 | 0.717 |
-| **PhoBERT** | **0.940** | **0.838 ± 0.003** | **0.955** | **0.601** | **0.957** | **0.739** |
+| PhoBERT | 0.940 | 0.838 ± 0.003 | 0.955 | 0.601 | 0.957 | 0.739 |
 
-- All models reach 0.90 to 0.94 accuracy, while macro-F1 ranges from 0.71 to 0.84.
-- PhoBERT is ahead of XLM-R, so Vietnamese-specific pre-training helps. The gap (0.015) is larger than the variation between seeds.
-- The recurrent models are close to the baseline in accuracy and better in macro-F1. BiLSTM is the best of them.
-- Training time on one T4 GPU: TF-IDF 4 s, recurrent models 27-37 s, PhoBERT about 340 s, XLM-R about 590 s per run.
+- **Accuracy hides the gap:** All models score 0.90 to 0.94 accuracy, but macro-F1 ranges from 0.71 to 0.84.
+- **Language-specific pre-training:** PhoBERT beats XLM-R by 0.015 macro-F1, more than the variation between seeds.
+- **Recurrent networks:** They match the baseline in accuracy and beat it in macro-F1. BiLSTM is the best of them.
+- **Training time:** On one T4 GPU a run takes 4 s for TF-IDF, 27-37 s for the recurrent networks, about 340 s for PhoBERT and about 590 s for XLM-R.
 
 Per-run numbers are in `results/`.
 
@@ -63,28 +65,30 @@ Per-run numbers are in `results/`.
 
 ![Accuracy of each model on the hard set, by category](.github/assets/hard_set.png)
 
-- Transformers lead on contrast ("... nhưng ...") and negation sentences: PhoBERT 0.92 and 0.69 against 0.58 and 0.33 for TF-IDF.
-- No model handles sarcasm (best 0.69).
-- On informal text (abbreviations, no diacritics) the transformers are below TF-IDF (0.58 and 0.61 against 0.75).
-- Each category has 12 sentences, so one sentence moves a score by 8 points. Category results are indicative.
+- **Contrast and negation:** Transformers lead. PhoBERT scores 0.92 and 0.69, against 0.58 and 0.33 for TF-IDF.
+- **Sarcasm:** No model handles it. The best score is 0.69.
+- **Informal text:** Transformers score 0.58 and 0.61, below TF-IDF (0.75).
+- **Sample size:** Each category has 12 sentences, so one sentence moves a score by 8 points.
 
 ## Improving PhoBERT
 
-Two changes aimed at the weak spots above, each tested alone and together (three seeds each). The standard run was repeated and reproduced exactly.
+Two changes target the weak spots above. Each was tested alone and together with three seeds. The standard run was repeated and gave the same result.
 
 ![Effect of class weights and unaccented copies on PhoBERT](.github/assets/experiments.png)
 
 | Variant | Accuracy | Macro-F1 | F1 neutral | Hard-set accuracy | Informal accuracy |
 |---|---|---|---|---|---|
 | PhoBERT (standard) | 0.940 | 0.838 ± 0.003 | 0.601 | 0.739 | 0.58 |
-| + class weights | 0.938 | 0.839 ± 0.010 | 0.608 | 0.711 | 0.61 |
-| + unaccented copies | 0.938 | 0.823 ± 0.004 | 0.560 | 0.767 | 0.83 |
-| + both | 0.938 | **0.844 ± 0.004** | **0.621** | 0.717 | 0.78 |
+| Plus class weights | 0.938 | 0.839 ± 0.010 | 0.608 | 0.711 | 0.61 |
+| Plus unaccented copies | 0.938 | 0.823 ± 0.004 | 0.560 | 0.767 | 0.83 |
+| Plus both | 0.938 | 0.844 ± 0.004 | 0.621 | 0.717 | 0.78 |
 
-- **Class weights** (loss weighted by inverse class frequency) do not help alone: macro-F1 is unchanged within seed variation and hard-set accuracy is lower.
-- **Unaccented copies** (30 % of the training sentences added again without diacritics) lift informal accuracy from 0.58 to 0.83, above TF-IDF. This supports the explanation that the models struggled with text without diacritics. The cost is 1.5 points of macro-F1, because the official test set is mostly accented.
-- **Both together** give the best macro-F1 and neutral F1, but only +0.006 over the standard run (one to two standard deviations), and contrast and negation get worse (0.81 and 0.58 against 0.92 and 0.69).
-- No variant is better on every measure, so standard PhoBERT stays the default. Unaccented copies are worth using when the input is informal text. The informal category has 12 sentences, so 0.58 to 0.83 is three sentences; per-category numbers are in `results/hard_set_by_category_experiments.md`.
+- **Class weights:** The loss is weighted by inverse class frequency. Macro-F1 stays within seed variation and hard-set accuracy drops.
+- **Unaccented copies:** 30 % of the training sentences are added again without diacritics. Informal accuracy rises from 0.58 to 0.83, above TF-IDF. Macro-F1 falls by 1.5 points because the test set is mostly accented.
+- **Both:** Macro-F1 is highest (0.844), but only 0.006 above the standard run, and contrast and negation get worse (0.81 and 0.58).
+- **Decision:** Standard PhoBERT stays the default. Use unaccented copies when the input is informal text.
+
+Per-category numbers are in `results/hard_set_by_category_experiments.md`. The informal category has 12 sentences, so the gain from 0.58 to 0.83 is three sentences.
 
 ## Project structure
 
@@ -115,7 +119,7 @@ requirements.txt     dependencies (requirements-dev.txt: tests and lint)
 
 ## How to run
 
-Install the dependencies first:
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -137,17 +141,17 @@ pip install -r requirements.txt
 | Redraw the figures | `pip install matplotlib`, then `python scripts/make_figures.py` |
 | Tests and lint | `pip install -r requirements-dev.txt`, then `pytest` and `ruff check src tests scripts` |
 
-The Hugging Face copy of UIT-VSFC ships a loading script, which recent versions of `datasets` refuse to run, so `src/data.py` falls back to the parquet conversion. As a last resort, place `train.csv`, `validation.csv` and `test.csv` (columns `sentence,sentiment`) in `data/`. The dataset licence is not stated by its authors, so the data is downloaded at run time and not redistributed here.
+The Hugging Face copy of UIT-VSFC uses a loading script that recent versions of `datasets` reject, so `src/data.py` falls back to the parquet conversion. If that fails, put `train.csv`, `validation.csv` and `test.csv` (columns `sentence,sentiment`) in `data/`. The authors do not state a licence, so the data is downloaded at run time and not included in this repository.
 
-`predict.py` loads a model trained beforehand; for the transformers, train with `--save`.
+`predict.py` loads a model you trained before. For transformers, train with `--save`.
 
 ## Limitations
 
-- UIT-VSFC covers feedback from one university, so results may not transfer to other domains.
-- The hard set is small and hand-written; some labels (contrast and neutral sentences) are a judgement call.
-- Seeds vary initialisation and data order only, so the reported spread understates the variation due to the data split.
-- PhoBERT input is segmented with `pyvi`, which is less accurate than the VnCoreNLP segmenter used in the original PhoBERT work.
-- Recurrent models use randomly initialised embeddings.
+- **Domain:** UIT-VSFC covers feedback from one university, so results may not transfer elsewhere.
+- **Hard set:** It is small and hand-written, and some labels (contrast and neutral sentences) are a judgement call.
+- **Seeds:** They vary initialisation and data order only, so the reported spread understates the variation due to the data split.
+- **Segmentation:** `pyvi` is less accurate than the VnCoreNLP segmenter used in the original PhoBERT work.
+- **Embeddings:** The recurrent networks use randomly initialised embeddings.
 
 ## References
 
