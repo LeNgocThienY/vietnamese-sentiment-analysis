@@ -62,8 +62,24 @@ Accuracy by category, averaged over seeds.
 
 - The transformers lead clearly on contrast and negation.
 - No model handles sarcasm well.
-- On informal text the transformers fall below TF-IDF. A possible reason is that they were pre-trained mostly on well-formed text; this was not tested.
+- On informal text the transformers fall below TF-IDF. Training with unaccented copies of the data reverses this (next section).
 - Each category has 12 sentences, so one sentence moves a score by about 8 points. Category results are indicative only.
+
+### Improving PhoBERT
+
+Two changes aimed at the weak spots above, each tested alone and together (three seeds each). The standard run was repeated and reproduced exactly.
+
+| Variant | Accuracy | Macro-F1 | F1 neutral | Hard-set acc | Informal acc |
+|---|---|---|---|---|---|
+| PhoBERT (standard) | 0.940 | 0.838 ± 0.003 | 0.602 | 0.739 | 0.58 |
+| + class weights | 0.938 | 0.839 ± 0.010 | 0.608 | 0.711 | 0.61 |
+| + unaccented copies | 0.938 | 0.824 ± 0.004 | 0.560 | 0.767 | 0.83 |
+| + both | 0.938 | **0.844 ± 0.004** | **0.621** | 0.717 | 0.78 |
+
+- **Class weights** (loss weighted by inverse class frequency) do not help on their own: macro-F1 is unchanged within seed variation, and the hard-set accuracy is lower.
+- **Unaccented copies** (30 % of the training sentences added again without diacritics) lift informal-text accuracy from 0.58 to 0.83, above TF-IDF (0.75). This supports the explanation that the models struggled with text without diacritics. The cost is 1.5 points of macro-F1 on the official test set, whose sentences are mostly accented.
+- **Both together** give the best macro-F1 and neutral F1, but only +0.006 over the standard run (about one to two standard deviations), and contrast and negation sentences get worse (0.81 and 0.58 against 0.92 and 0.69).
+- No variant is better on every measure, so standard PhoBERT stays the default. Unaccented copies are worth using when the input is informal text. The informal category has 12 sentences, so 0.58 to 0.83 is three sentences; per-category numbers are in `results/hard_set_by_category_experiments.md`.
 
 ## Project structure
 

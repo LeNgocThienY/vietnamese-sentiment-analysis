@@ -1,0 +1,13 @@
+{
+  "model": "phobert-aug",
+  "seed": 22,
+  "test_acc": 0.9374605180037903,
+  "test_macro_f1": 0.8255759072392937,
+  "test_f1_negative": 0.9573493126542122,
+  "test_f1_neutral": 0.5664335664335665,
+  "test_f1_positive": 0.9529448426301028,
+  "hard_acc": 0.7666666666666667,
+  "train_seconds": 490.9,
+  "class_weight": false,
+  "unaccented": 0.3
+}

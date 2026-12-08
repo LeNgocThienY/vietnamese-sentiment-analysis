@@ -62,8 +62,24 @@ Số liệu đầy đủ của từng lần chạy nằm trong `results/`.
 
 - Các Transformer dẫn đầu rõ rệt ở câu đối lập và câu phủ định.
 - Không mô hình nào xử lý tốt câu mỉa mai.
-- Với văn bản viết tắt, không dấu, các Transformer thấp hơn TF-IDF. Một lý do có thể là chúng được huấn luyện trước chủ yếu trên văn bản chuẩn; điều này chưa được kiểm chứng.
+- Với văn bản viết tắt, không dấu, các Transformer thấp hơn TF-IDF. Huấn luyện thêm bản sao không dấu của dữ liệu đảo ngược điều này (phần sau).
 - Mỗi nhóm có 12 câu nên một câu làm lệch điểm khoảng 8 điểm: kết quả theo nhóm chỉ mang tính tham khảo.
+
+### Cải thiện PhoBERT
+
+Hai thay đổi nhắm vào các điểm yếu ở trên, thử riêng từng cái và cả hai cùng lúc (mỗi cấu hình ba seed). Lần chạy PhoBERT chuẩn được chạy lại và cho đúng kết quả cũ.
+
+| Biến thể | Accuracy | Macro-F1 | F1 trung tính | Acc câu khó | Acc câu viết tắt |
+|---|---|---|---|---|---|
+| PhoBERT (chuẩn) | 0,940 | 0,838 ± 0,003 | 0,602 | 0,739 | 0,58 |
+| + trọng số lớp | 0,938 | 0,839 ± 0,010 | 0,608 | 0,711 | 0,61 |
+| + bản sao không dấu | 0,938 | 0,824 ± 0,004 | 0,560 | 0,767 | 0,83 |
+| + cả hai | 0,938 | **0,844 ± 0,004** | **0,621** | 0,717 | 0,78 |
+
+- **Trọng số lớp** (loss theo nghịch đảo tần suất lớp) không có tác dụng riêng lẻ: macro-F1 không đổi trong phạm vi biến động giữa các seed, độ chính xác trên bộ câu khó còn thấp hơn.
+- **Bản sao không dấu** (30 % câu train được thêm lại ở dạng bỏ dấu) nâng độ chính xác trên câu viết tắt từ 0,58 lên 0,83, cao hơn TF-IDF (0,75). Điều này ủng hộ giải thích rằng mô hình gặp khó với văn bản không dấu. Đổi lại macro-F1 trên tập test chính thức giảm 1,5 điểm, vì các câu ở đó chủ yếu có dấu.
+- **Cả hai cùng lúc** cho macro-F1 và F1 trung tính cao nhất, nhưng chỉ hơn bản chuẩn +0,006 (khoảng một đến hai độ lệch chuẩn), và câu đối lập, câu phủ định kém đi (0,81 và 0,58 so với 0,92 và 0,69).
+- Không biến thể nào tốt hơn ở mọi chỉ số, nên PhoBERT chuẩn vẫn là mặc định. Bản sao không dấu đáng dùng khi đầu vào là văn bản viết tắt, không dấu. Nhóm câu viết tắt chỉ có 12 câu, nên 0,58 lên 0,83 tương ứng ba câu; số liệu theo nhóm nằm trong `results/hard_set_by_category_experiments.md`.
 
 ## Cấu trúc repo
 

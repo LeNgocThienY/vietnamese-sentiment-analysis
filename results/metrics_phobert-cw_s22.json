@@ -1,0 +1,13 @@
+{
+  "model": "phobert-cw",
+  "seed": 22,
+  "test_acc": 0.9399873657612129,
+  "test_macro_f1": 0.8450332687376708,
+  "test_f1_negative": 0.9568874868559412,
+  "test_f1_neutral": 0.6229508196721312,
+  "test_f1_positive": 0.9552614996849401,
+  "hard_acc": 0.7333333333333333,
+  "train_seconds": 354.4,
+  "class_weight": true,
+  "unaccented": 0.0
+}
