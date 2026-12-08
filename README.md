@@ -15,7 +15,7 @@ Three-class sentiment classification (negative, neutral, positive) of Vietnamese
 - **Preprocessing:** Unicode NFC, lowercase, syllable tokenizer, expansion of common informal spellings (`ko`, `đc`, `gv`, ...). Stopwords are kept so negators (`không`, `chẳng`, `chưa`) reach the model.
 - **Baseline:** TF-IDF with unigrams and bigrams, Logistic Regression.
 - **Recurrent models:** embedding, 2-layer LSTM or GRU (optionally bidirectional) over packed sequences, masked max and mean pooling, linear layer. Adam (learning rate 1e-3), gradient clipping, early stopping on validation loss.
-- **Transformers:** `vinai/phobert-base-v2` (input word-segmented with `pyvi`) and `xlm-roberta-base`, fine-tuned with the Hugging Face `Trainer` (4 epochs, batch size 16, learning rate 2e-5, best epoch chosen by validation macro-F1).
+- **Transformers:** `vinai/phobert-base` (input word-segmented with `pyvi`) and `xlm-roberta-base`, fine-tuned with the Hugging Face `Trainer` (4 epochs, batch size 16, learning rate 2e-5, best epoch chosen by validation macro-F1).
 - **Evaluation:** each neural model is trained with three seeds (42, 22, 202); results are reported as mean ± standard deviation.
 
 ## Usage

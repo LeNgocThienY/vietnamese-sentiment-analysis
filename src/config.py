@@ -13,4 +13,4 @@ SEED = 42
 SEEDS = (42, 22, 202)
 
 # Hugging Face checkpoints for the transformer models.
-TRANSFORMERS = {"phobert": "vinai/phobert-base-v2", "xlmr": "xlm-roberta-base"}
+TRANSFORMERS = {"phobert": "vinai/phobert-base", "xlmr": "xlm-roberta-base"}

@@ -43,6 +43,20 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def make_training_args(name: str, args: argparse.Namespace) -> TrainingArguments:
+    # Recent transformers versions take the warmup ratio through ``warmup_steps`` (a float < 1).
+    warmup = ({"warmup_ratio": 0.1} if "warmup_ratio" in TrainingArguments.__dataclass_fields__
+              else {"warmup_steps": 0.1})
+    return TrainingArguments(
+        output_dir=str(OUT / f"{name}_run"), num_train_epochs=args.epochs,
+        learning_rate=args.lr, weight_decay=0.01, **warmup,
+        per_device_train_batch_size=args.batch_size,
+        per_device_eval_batch_size=args.batch_size * 2, eval_strategy="epoch",
+        save_strategy="epoch", load_best_model_at_end=True, metric_for_best_model="macro_f1",
+        fp16=torch.cuda.is_available(), report_to="none", seed=args.seed, save_total_limit=1,
+    )
+
+
 def main() -> None:
     args = parse_args()
     set_seed(args.seed)
@@ -64,14 +78,7 @@ def main() -> None:
         checkpoint, num_labels=len(LABELS),
         id2label=dict(enumerate(LABELS)), label2id={label: i for i, label in enumerate(LABELS)},
     )
-    training_args = TrainingArguments(
-        output_dir=str(OUT / f"{name}_run"), num_train_epochs=args.epochs,
-        learning_rate=args.lr, weight_decay=0.01, warmup_ratio=0.1,
-        per_device_train_batch_size=args.batch_size,
-        per_device_eval_batch_size=args.batch_size * 2, eval_strategy="epoch",
-        save_strategy="epoch", load_best_model_at_end=True, metric_for_best_model="macro_f1",
-        fp16=torch.cuda.is_available(), report_to="none", seed=args.seed, save_total_limit=1,
-    )
+    training_args = make_training_args(name, args)
     trainer = Trainer(model=model, args=training_args, train_dataset=to_dataset(train),
                       eval_dataset=to_dataset(val), processing_class=tokenizer,
                       compute_metrics=compute_metrics)
